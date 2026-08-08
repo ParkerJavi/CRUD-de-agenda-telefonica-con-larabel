@@ -1,58 +1,132 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Agenda Telefónica — CRUD de práctica (versión SQLite)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 🎯 Objetivo del proyecto
 
-## About Laravel
+Practicar el flujo completo de una aplicación web moderna:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+Vue (formulario/tabla) → Axios (petición AJAX) → Laravel (API REST) → SQLite (persistencia)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 🛠️ Tecnologías utilizadas
 
-## Contributing
+- **Laravel 13** — Framework de PHP para el backend (modelos, migraciones, validación, controladores, rutas API)
+- **SQLite** — Base de datos relacional en un solo archivo, sin servidor
+- **Vue.js 3** (Composition API con `<script setup>`) — Interfaz reactiva del frontend
+- **Axios** — Cliente HTTP para las peticiones AJAX entre Vue y la API de Laravel
+- **Bootstrap 5** — Estilos del formulario y la tabla
+- **Vite** — Compilador de assets (JS/CSS) con hot-reload
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📋 Funcionalidad
 
-## Code of Conduct
+CRUD completo sobre contactos:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Crear** un contacto (nombre, teléfono, fecha de nacimiento)
+- **Leer** — listado de todos los contactos ordenados por nombre
+- **Actualizar** un contacto existente
+- **Eliminar** un contacto (con confirmación)
 
-## Security Vulnerabilities
+Todo sin recargar la página — cada operación se hace mediante peticiones asíncronas (AJAX vía Axios) a una API REST construida en Laravel.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🗂️ Estructura relevante del proyecto
 
-## License
+```
+app/
+├── Models/Contacto.php                    # Modelo Eloquent
+├── Http/
+│   ├── Controllers/ContactoController.php # Lógica del CRUD (API)
+│   └── Requests/ContactoRequest.php       # Validación de formulario
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+database/
+├── database.sqlite                         # Archivo de base de datos (no se sube a git)
+└── migrations/xxxx_create_contactos_table.php  # Esquema de la tabla contactos
+
+routes/
+├── api.php                                 # Rutas de la API (/api/contactos)
+└── web.php                                 # Ruta que sirve la vista principal
+
+resources/
+├── views/contactos.blade.php               # Vista HTML base (monta Vue)
+├── js/
+│   ├── app.js                              # Punto de entrada de Vue
+│   ├── App.vue                             # Componente raíz
+│   └── components/ContactosCrud.vue        # Componente del CRUD (formulario + tabla)
+└── css/app.css                             # Estilos (importa Bootstrap)
+```
+
+## 🔌 Endpoints de la API
+
+| Método | URL | Acción |
+|---|---|---|
+| GET | `/api/contactos` | Listar todos los contactos |
+| POST | `/api/contactos` | Crear un contacto |
+| GET | `/api/contactos/{id}` | Ver un contacto |
+| PUT | `/api/contactos/{id}` | Actualizar un contacto |
+| DELETE | `/api/contactos/{id}` | Eliminar un contacto |
+
+## ⚙️ Instalación y uso local
+
+### Requisitos previos
+
+- PHP 8.2+ y Composer
+- Node.js y npm
+- La extensión `pdo_sqlite` de PHP habilitada (viene activada por defecto en Laravel Herd)
+
+A diferencia de MySQL, **no necesitas instalar ni levantar ningún servidor de base de datos** — SQLite es solo un archivo.
+
+### Pasos
+
+1. Clona el repositorio:
+   ```
+   git clone https://github.com/HumbertoJPA/crud-agenda-telefonica.git
+   cd crud-agenda-telefonica
+   ```
+
+2. Instala las dependencias de PHP:
+   ```
+   composer install
+   ```
+
+3. Instala las dependencias de JavaScript:
+   ```
+   npm install
+   ```
+
+4. Copia el archivo de entorno y genera la clave de la aplicación:
+   ```
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+5. Configura tu base de datos en `.env` — solo una línea, sin host, puerto, usuario ni contraseña:
+   ```
+   DB_CONNECTION=sqlite
+   ```
+   (Borra o comenta las demás líneas `DB_*` si existen, para que no interfieran).
+
+6. Crea el archivo de base de datos vacío:
+
+   En Windows (CMD):
+   ```
+   type nul > database\database.sqlite
+   ```
+
+   En Mac/Linux:
+   ```
+   touch database/database.sqlite
+   ```
+
+7. Corre las migraciones:
+   ```
+   php artisan migrate
+   ```
+
+8. Compila los assets del frontend (en una terminal aparte, déjala corriendo):
+   ```
+   npm run dev
+   ```
+
+9. Levanta el proyecto:
+   - Si usas Herd: abre `http://crud-agenda-telefonica.test` directamente.
+   - Si no usas Herd: corre `php artisan serve` y abre `http://localhost:8000`.
+
